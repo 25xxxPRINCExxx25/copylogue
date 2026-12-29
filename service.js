@@ -1,0 +1,56 @@
+(function(){
+  var h=document.getElementById('site-header'),d=document.getElementById('drawer');
+  if(h){addEventListener('scroll',function(){h.classList.toggle('scrolled',scrollY>24)},{passive:true});h.classList.toggle('scrolled',scrollY>24);}
+  function setO(o){if(!d)return;d.classList.toggle('open',o);d.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':'';}
+  var ob=document.getElementById('open'),cb=document.getElementById('close');
+  if(ob)ob.onclick=function(){setO(true)};
+  if(cb)cb.onclick=function(){setO(false)};
+  document.querySelectorAll('.acc').forEach(function(b){b.onclick=function(){var e=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!e);if(b.nextElementSibling)b.nextElementSibling.classList.toggle('open',!e)}});
+
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.rv,.h2r').forEach(function(el,i){
+      var dl=el.dataset.delay;el.style.transitionDelay=(dl!=null?+dl:0)+'ms';io.observe(el);
+    });
+    var bio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var f=e.target;f.style.width=(f.dataset.v||0)+'%';bio.unobserve(f)}})},{threshold:.4});
+    document.querySelectorAll('.sp-bar__fill').forEach(function(f){bio.observe(f)});
+  } else {
+    document.querySelectorAll('.rv,.h2r').forEach(function(el){el.classList.add('in')});
+    document.querySelectorAll('.sp-bar__fill').forEach(function(f){f.style.width=(f.dataset.v||0)+'%'});
+  }
+
+  /* rupee formatting */
+  function inr(n){
+    n=Math.round(n);
+    var s=String(n),last3=s.slice(-3),rest=s.slice(0,-3);
+    if(rest)rest=rest.replace(/\B(?=(\d{2})+(?!\d))/g,',');
+    return (rest?rest+',':'')+last3;
+  }
+  function shortInr(n){
+    if(n>=10000000)return '₹'+(n/10000000).toFixed(2).replace(/\.00$/,'')+' crore';
+    if(n>=100000)return '₹'+(n/100000).toFixed(2).replace(/\.00$/,'')+' lakh';
+    return '₹'+inr(n);
+  }
+  window.spInr=inr;window.spShort=shortInr;
+
+  var calc=document.getElementById('sp-calc');
+  if(calc){
+    var vis=calc.querySelector('#c-vis'),price=calc.querySelector('#c-price'),rate=calc.querySelector('#c-rate');
+    var oVis=calc.querySelector('#o-vis'),oPrice=calc.querySelector('#o-price'),oRate=calc.querySelector('#o-rate');
+    var today=calc.querySelector('#r-today'),plus=calc.querySelector('#r-plus'),lost=calc.querySelector('#r-lost'),year=calc.querySelector('#r-year');
+    function up(){
+      var v=+vis.value,p=+price.value,r=+rate.value;
+      var b1=v*r/100,b2=v*(r+1)/100;
+      oVis.textContent=inr(v);oPrice.textContent='₹'+inr(p);oRate.textContent=r;
+      today.textContent=inr(Math.round(b1))+' buyers · ₹'+inr(b1*p)+'/mo';
+      plus.textContent=inr(Math.round(b2))+' buyers · ₹'+inr(b2*p)+'/mo';
+      var gap=(b2-b1)*p;
+      lost.textContent=shortInr(gap)+' every month';
+      year.textContent='That’s ₹'+inr(gap*12)+' a year, lost from people you’ve already paid to bring in.';
+
+    }
+    ['input','change'].forEach(function(ev){[vis,price,rate].forEach(function(el){el.addEventListener(ev,up)})});
+    up();
+  }
+})();
