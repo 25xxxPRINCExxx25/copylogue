@@ -87,6 +87,7 @@
         else el.textContent = target + tail;
       }
       requestAnimationFrame(step);
+      setTimeout(function(){ if (el.textContent !== target + tail) el.textContent = target + tail; }, 1700);
     });
   }, { threshold: .5 });
   nums.forEach(function(n){ io.observe(n); });
