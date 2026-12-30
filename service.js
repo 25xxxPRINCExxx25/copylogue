@@ -9,14 +9,16 @@
 
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(!reduce&&'IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-    document.querySelectorAll('.rv,.h2r').forEach(function(el,i){
+    function settle(el){el.classList.add('in');setTimeout(function(){el.classList.remove('rv','h2r','h1r');el.style.transitionDelay=''},900);}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){settle(e.target);io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('[data-stagger]').forEach(function(g){[].slice.call(g.children).forEach(function(k,i){k.style.transitionDelay=(i*80)+'ms'})});
+    document.querySelectorAll('.rv,.h2r,.h1r').forEach(function(el,i){
       var dl=el.dataset.delay;el.style.transitionDelay=(dl!=null?+dl:0)+'ms';io.observe(el);
     });
     var bio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var f=e.target;f.style.width=(f.dataset.v||0)+'%';bio.unobserve(f)}})},{threshold:.4});
     document.querySelectorAll('.sp-bar__fill').forEach(function(f){bio.observe(f)});
   } else {
-    document.querySelectorAll('.rv,.h2r').forEach(function(el){el.classList.add('in')});
+    document.querySelectorAll('.rv,.h2r,.h1r').forEach(function(el){el.classList.add('in');el.style.transitionDelay=''});
     document.querySelectorAll('.sp-bar__fill').forEach(function(f){f.style.width=(f.dataset.v||0)+'%'});
   }
 
@@ -61,8 +63,8 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // reveal safety net: nothing stays hidden if the observer never fires
   setTimeout(function(){
-    document.querySelectorAll('.rv:not(.in), .h2r:not(.in), .hl-i:not(.in)').forEach(function(el){
-      el.classList.add('in');
+    document.querySelectorAll('.rv:not(.in), .h2r:not(.in), .h1r:not(.in), .hl-i:not(.in)').forEach(function(el){
+      el.classList.add('in'); el.classList.remove('rv','h2r','h1r'); el.style.transitionDelay='';
     });
   }, 2500);
 
@@ -88,4 +90,28 @@
     });
   }, { threshold: .5 });
   nums.forEach(function(n){ io.observe(n); });
+})();
+
+/* tilt: the big split photographs lean toward the pointer, like the vortixly cards */
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || matchMedia('(hover: none)').matches) return;
+  document.querySelectorAll('.sp-split__media .sp-fig').forEach(function(fig){
+    var raf = 0, tx = 0, ty = 0;
+    fig.style.transformStyle = 'preserve-3d';
+    fig.style.willChange = 'transform';
+    function apply(){
+      raf = 0;
+      fig.style.transform = 'perspective(1000px) rotateX(' + ty.toFixed(2) + 'deg) rotateY(' + tx.toFixed(2) + 'deg)';
+    }
+    fig.addEventListener('pointermove', function(e){
+      var b = fig.getBoundingClientRect();
+      var nx = (e.clientX - b.left) / b.width - .5, ny = (e.clientY - b.top) / b.height - .5;
+      tx = nx * 5; ty = -ny * 4;
+      if (!raf) raf = requestAnimationFrame(apply);
+    }, { passive: true });
+    fig.addEventListener('pointerleave', function(){
+      tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(apply);
+    });
+  });
 })();

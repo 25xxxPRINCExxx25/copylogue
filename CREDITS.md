@@ -20,7 +20,8 @@ No other edits.
 
 ## The before / after panels
 
-The two panels in the before-and-after section are drawn in HTML, not screenshots.
-Both show the same page, built from `video-call.jpg` above, with the price and the
-buy button placed in different orders. No stock image is used for the panels
-themselves and none of the copy in them is a client's page.
+`assets/pages/page-before.jpg` and `assets/pages/page-after.jpg` are screenshots of
+two example pages built for this site and rendered in a browser. Both pages use the
+same words and the same photograph (`video-call.jpg` above); only the order and the
+hierarchy change. They are not a client's page and none of the copy in them is a
+claim about Copylogue's results.
