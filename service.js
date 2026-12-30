@@ -54,3 +54,38 @@
     up();
   }
 })();
+
+
+/* count-up on the two score numbers, and a safety net for the reveal */
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // reveal safety net: nothing stays hidden if the observer never fires
+  setTimeout(function(){
+    document.querySelectorAll('.rv:not(.in), .h2r:not(.in), .hl-i:not(.in)').forEach(function(el){
+      el.classList.add('in');
+    });
+  }, 2500);
+
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var nums = document.querySelectorAll('.sp-proof .sp-proof__num');
+  if (!nums.length) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      io.unobserve(el);
+      var m = el.textContent.match(/^(\d+)(.*)$/);
+      if (!m) return;
+      var target = +m[1], tail = m[2], t0 = 0, dur = 900;
+      function step(t){
+        if (!t0) t0 = t;
+        var p = Math.min(1, (t - t0) / dur), v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        el.textContent = v + tail;
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = target + tail;
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: .5 });
+  nums.forEach(function(n){ io.observe(n); });
+})();
