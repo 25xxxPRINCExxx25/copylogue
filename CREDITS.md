@@ -18,9 +18,9 @@ No other edits.
 | `assets/photos/video-call.jpg` | A laptop open on a desk showing a live video call | Wolf Art | https://www.pexels.com/photo/open-laptop-displaying-video-conference-call-34676331/ |
 | `assets/photos/notebook-plan.jpg` | A hand writing an ordered checklist in a notebook | Jakub Zerdzicki | https://www.pexels.com/photo/productivity-notebook-with-task-checklist-36950612/ |
 
-## Not stock
+## The before / after panels
 
-`assets/photos/page-before.jpg` and `assets/photos/page-after.jpg` are screenshots
-of two pages built for this site to show one point: the same content, with the
-price asked for before the proof in one, and after it in the other. They are not
-photographs and they are not a client's page.
+The two panels in the before-and-after section are drawn in HTML, not screenshots.
+Both show the same page, built from `video-call.jpg` above, with the price and the
+buy button placed in different orders. No stock image is used for the panels
+themselves and none of the copy in them is a client's page.

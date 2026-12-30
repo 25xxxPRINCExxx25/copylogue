@@ -161,6 +161,70 @@
 .sp-ba__frame svg, .sp-ba__frame img { display: block; width: 100%; height: auto; }
 .sp-ba__cap { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); margin: 14px 0 0; }
 
+/* before / after — two real page mockups, annotated */
+.sp-ba--pages { align-items: start; }
+.sp-ba--pages .sp-ba__col { display: flex; flex-direction: column; }
+.sp-mkp { position: relative; border-radius: 14px; padding: 22px 24px; margin-top: 4px; }
+.sp-ba__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.sp-ba__top .sp-ba__tag { margin-bottom: 0; }
+.sp-ba__ex { font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700;
+  color: var(--ink-3); background: rgba(22, 26, 38, .06); padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+.sp-mkp__blk { position: relative; }
+.sp-mkp__b { position: absolute; right: -13px; top: 50%; transform: translateY(-50%); width: 19px; height: 19px;
+  border-radius: 50%; display: grid; place-items: center; font-size: 10.5px; font-weight: 800; font-style: normal;
+  color: #fff; z-index: 4; box-shadow: 0 0 0 3px var(--white); }
+.sp-mkp__b--bad { background: var(--red); }
+.sp-mkp__b--good { background: #1c7a4a; }
+.sp-mkp__blk--mark { outline: 1.5px dashed rgba(210, 4, 45, .55); outline-offset: 5px; border-radius: 5px; }
+.sp-mkp__blk--mark2 { outline: 1.5px dashed rgba(28, 122, 74, .5); outline-offset: 5px; border-radius: 6px; }
+
+/* the bad page: one narrow column, everything the same weight, no air */
+.sp-mkp--bad { background: #fff; border: 1px solid #d9d3c3; border-radius: 4px; margin-top: 8px; }
+.sp-mkp--bad .sp-mkp__price { font-family: Inter, sans-serif; font-size: 34px; font-weight: 800;
+  letter-spacing: -.035em; color: var(--red); text-align: center; line-height: 1.1; }
+.sp-mkp--bad .sp-mkp__h { font-family: Inter, sans-serif; font-size: 15px; font-weight: 700; text-align: center;
+  margin: 16px 0 8px; color: #161a26; }
+.sp-mkp--bad .sp-mkp__p { font-family: Inter, sans-serif; font-size: 11.5px; line-height: 1.6; color: #8d8779;
+  margin: 0 0 12px; }
+.sp-mkp--bad .sp-mkp__p--trust { color: #a8a294; font-size: 11px; }
+.sp-mkp--bad .sp-mkp__shot { margin: 14px -24px 0; }
+.sp-mkp--bad .sp-mkp__shot img { display: block; width: 100%; height: 96px; object-fit: cover; }
+.sp-mkp--bad .sp-mkp__cta { margin: 16px -24px -22px; background: #161a26; color: #fff; text-align: center;
+  font-family: Inter, sans-serif; font-size: 12.5px; font-weight: 700; padding: 11px; }
+
+/* the fixed page: two columns, real hierarchy, proof before the price */
+.sp-mkp--good { background: #fffdf7; border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 26px 54px -38px rgba(22, 26, 38, .55); margin-top: 8px; }
+.sp-mkp--good .sp-mkp__kicker { font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase;
+  font-weight: 800; color: var(--red); }
+.sp-mkp--good .sp-mkp__h { font-family: var(--serif); font-size: 23px; line-height: 1.16; letter-spacing: -.01em;
+  font-weight: 400; margin: 8px 0 0; color: var(--ink); }
+.sp-mkp--good .sp-mkp__sub { font-size: 11.5px; line-height: 1.55; color: var(--ink-2); margin: 9px 0 0; }
+.sp-mkp__hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 14px; align-items: center; }
+.sp-mkp__hero .sp-mkp__shot img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; }
+.sp-mkp__copy { min-width: 0; }
+.sp-mkp--good .sp-mkp__trust { font-size: 10.5px; line-height: 1.45; color: var(--ink-3); margin: 14px 0 0;
+  padding-top: 10px; border-top: 1px solid var(--line-2); }
+.sp-mkp__proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px;
+  padding: 11px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sp-mkp__proof b { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink); }
+.sp-mkp__proof span { display: block; font-size: 9px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-3); margin-top: 3px; }
+.sp-mkp__buy { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; margin-top: 16px; }
+.sp-mkp__buy .sp-mkp__price { font-size: 24px; font-weight: 800; letter-spacing: -.03em; }
+.sp-mkp__buy .sp-mkp__inc { font-size: 10.5px; color: var(--ink-3); }
+.sp-mkp__buy .sp-mkp__cta { margin-left: auto; background: var(--red); color: #fff; font-size: 12px;
+  font-weight: 700; padding: 9px 15px; border-radius: 999px; }
+
+/* annotation key */
+.sp-ba__leg { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 9px; }
+.sp-ba__leg li { display: grid; grid-template-columns: 19px minmax(0, 1fr); gap: 9px;
+  font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.sp-ba__leg i { font-style: normal; width: 19px; height: 19px; border-radius: 50%; display: grid;
+  place-items: center; font-size: 10.5px; font-weight: 800; color: #fff; margin-top: 1px; }
+.sp-ba__leg--bad i { background: var(--red); }
+.sp-ba__leg--good i { background: #1c7a4a; }
+
 /* ---------- calculator ---------- */
 .sp-calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px);
   background: var(--white); border: 1px solid var(--line-2); border-radius: 24px; padding: clamp(24px, 3.4vw, 44px); margin-top: 40px; }
@@ -221,6 +285,15 @@
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
   .sp-hero__grid, .sp-proof__grid, .sp-price, .sp-calc, .sp-score, .sp-ba { grid-template-columns: 1fr; }
+  .sp-mkp { padding: 18px 18px; }
+  .sp-mkp--bad .sp-mkp__shot { margin-left: -18px; margin-right: -18px; }
+  .sp-mkp--bad .sp-mkp__cta { margin-left: -18px; margin-right: -18px; margin-bottom: -18px; }
+  .sp-mkp--bad .sp-mkp__price { font-size: 28px; }
+  .sp-mkp__hero { grid-template-columns: 1fr; }
+  .sp-mkp__hero .sp-mkp__shot { order: -1; }
+  .sp-mkp__hero .sp-mkp__shot img { aspect-ratio: 16 / 10; }
+  .sp-mkp__b { right: -9px; }
+  .sp-mkp--good .sp-mkp__h { font-size: 20px; }
   .sp-artefacts { grid-template-columns: 1fr; }
   .sp-time { grid-template-columns: 1fr 1fr; }
   .sp-check { grid-template-columns: 44px 1fr; }
