@@ -86,7 +86,7 @@
         if (p < 1) requestAnimationFrame(step);
         else el.textContent = target + tail;
       }
-      requestAnimationFrame(step);
+      setTimeout(function(){ step(performance.now()); }, 16);
       setTimeout(function(){ if (el.textContent !== target + tail) el.textContent = target + tail; }, 1700);
     });
   }, { threshold: .5 });

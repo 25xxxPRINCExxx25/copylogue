@@ -577,3 +577,86 @@ html:not(.js) .rv, html:not(.js) .h2r, html:not(.js) .hl-i { opacity: 1 !importa
 .sp--rebuild .sp-rail::before { margin-bottom: 0; width: 26px; }
 .sp--rebuild .sp-sec { padding: clamp(46px, 5.2vw, 76px) 0; }
 .sp--rebuild .sp-h2 { max-width: 24ch; }
+
+/* ---------- the audit page, following design D ---------- */
+.sp--d .sp-wrap { width: min(1080px, calc(100% - 56px)); }
+.sp--d .sp-sec__wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.sp--d .sp-rail { display: none; }
+.sp--d .sp-hero { padding: clamp(96px, 7vw, 120px) 0 clamp(30px, 3vw, 44px); }
+.sp--d .sp-hero__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.sp--d .sp-h1 { font-size: clamp(34px, 4.2vw, 54px); line-height: 1.04; max-width: 20ch; }
+.sp--d .sp-h2 { font-size: clamp(26px, 3vw, 40px); max-width: 26ch; }
+.sp--d .sp-lead { font-size: clamp(16px, 1.35vw, 19px); }
+.sp--d .sp-deliv { background: var(--red); border-radius: 12px; padding: 20px; gap: 14px; }
+.sp--d .sp-deliv__item { grid-template-columns: 28px minmax(0, 1fr); gap: 12px; }
+.sp--d .sp-deliv__n { width: 26px; height: 26px; font-size: 11px; background: rgba(255,255,255,.16);
+  border-color: rgba(255,255,255,.55); color: #fff; box-shadow: none; }
+.sp--d .sp-deliv__t { color: #fff; font-size: 15px; }
+.sp--d .sp-deliv__d { color: rgba(255,255,255,.8); font-size: 13.5px; }
+.sp--d .sp-deliv__item::before { display: none; }
+.sp--d .sp-proof { background: var(--red); border: 0; color: #fff; padding: 34px 0; }
+.sp--d .sp-proof__num, .sp--d .sp-proof__cap { color: #fff; }
+.sp--d .sp-proof .sp-quote p, .sp--d .sp-proof .sp-quote footer, .sp--d .sp-proof .sp-quote footer b { color: #fff; }
+.sp--d .sp-proof .sp-small { color: rgba(255,255,255,.85); }
+.sp--d .sp-sec { padding: clamp(52px, 6vw, 88px) 0; }
+@media (max-width: 860px) {
+  .sp--d .sp-hero__grid { grid-template-columns: 1fr; }
+  .sp--d .sp-deliv { order: 3; }
+}
+
+/* ================= round: type, header air, two distinct pages ================= */
+@font-face { font-family: "Instinct Serif"; src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Instinct Num"; src: url("assets/fonts/fraunces-400.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap; }
+
+/* header: fewer things, more air, sitting lower */
+.sp-hd { background: rgba(253, 248, 236, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(22, 26, 38, .1); }
+.sp-hd__in { width: min(1180px, calc(100% - 72px)); height: 86px; gap: 32px; }
+.sp-hd .brand-logo { width: 132px; }
+.sp-hd__nav { gap: 30px; }
+.sp-hd__nav a { padding: 12px 0; border: 0; border-radius: 0; background: none;
+  font-size: 13.5px; font-weight: 500; letter-spacing: .012em; color: #55596a; }
+.sp-hd__nav a:hover { background: none; color: var(--ink); }
+.sp-hd__nav a.is-on { background: none; color: var(--ink); font-weight: 600;
+  box-shadow: inset 0 -2px 0 0 var(--red); }
+.sp-hd__nav a.is-on b { color: var(--red); font-weight: 600; }
+.sp-hd__nav a:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
+@media (max-width: 620px) {
+  .sp-hd__in { width: calc(100% - 36px); height: 68px; gap: 18px; }
+  .sp-hd .brand-logo { width: 108px; }
+  .sp-hd__nav { gap: 20px; }
+  .sp-hd__nav a { font-size: 12.5px; padding: 10px 0; }
+}
+.sp-hero { padding-top: clamp(126px, 10vw, 158px); }
+
+/* numbers get a serif voice on both pages */
+.sp-proof__num, .sp-fig__n, .sp-price__amt, .sp-score__n, .sp-calc__out {
+  font-family: "Instinct Num", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
+
+/* ---------- audit page: sharp sans, red blocks, centred measure ---------- */
+.sp--d .sp-h1, .sp--d .sp-h2 { letter-spacing: -.022em; }
+.sp--d .sp-kicker { letter-spacing: .1em; text-transform: uppercase; font-size: 10.5px; }
+.sp--d .sp-deliv { box-shadow: 0 18px 40px -26px rgba(210, 4, 45, .55); }
+.sp--d .sp-proof { border-radius: 0; }
+.sp--d .sp-proof__num { font-size: clamp(56px, 7vw, 92px); line-height: .92; }
+.sp--d .sp-btn { border-radius: 999px; padding: 16px 28px; letter-spacing: .01em; }
+
+/* ---------- rebuild page: reader-first, serif voice, ledger rules ---------- */
+.sp--rebuild .sp-h1, .sp--rebuild .sp-h2, .sp--rebuild .sp-close .sp-h2 {
+  font-family: "Instinct Serif", Georgia, serif; font-style: italic; font-weight: 400;
+  letter-spacing: -.012em; line-height: 1.05; }
+.sp--rebuild .sp-h1 { font-size: clamp(38px, 5vw, 66px); }
+.sp--rebuild .sp-h2 { font-size: clamp(28px, 3.4vw, 46px); max-width: 22ch; }
+.sp--rebuild .sp-sec--sand { background: #f7f2e7; }
+.sp--rebuild .sp-sec { border-top: 1px solid rgba(22, 26, 38, .09); }
+.sp--rebuild .sp-sec--ink { border-top: 0; }
+.sp--rebuild .sp-fig, .sp--rebuild .sp-card, .sp--rebuild .sp-fix {
+  background: none; border: 0; border-top: 1px solid rgba(22, 26, 38, .18); border-radius: 0;
+  box-shadow: none; padding: 18px 0 4px; }
+.sp--rebuild .sp-sec--ink .sp-fig, .sp--rebuild .sp-sec--ink .sp-card,
+.sp--rebuild .sp-sec--ink .sp-fix { border-top-color: rgba(255, 255, 255, .22); }
+.sp--rebuild .sp-kicker { letter-spacing: .14em; text-transform: uppercase; font-size: 10px; }
+.sp--rebuild .sp-rail { margin-bottom: 18px; }
+.sp--rebuild .sp-btn { border-radius: 2px; padding: 16px 26px; }
