@@ -8,7 +8,7 @@
   document.querySelectorAll('.acc').forEach(function(b){b.onclick=function(){var e=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!e);if(b.nextElementSibling)b.nextElementSibling.classList.toggle('open',!e)}});
 
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(!reduce&&'IntersectionObserver' in window){
+  if('IntersectionObserver' in window){
     function settle(el){el.classList.add('in');setTimeout(function(){el.style.transitionDelay=''},900);}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){settle(e.target);io.unobserve(e.target)}})},{threshold:.12});
     document.querySelectorAll('[data-stagger]').forEach(function(g){[].slice.call(g.children).forEach(function(k,i){k.style.transitionDelay=(i*80)+'ms'})});

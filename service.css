@@ -519,3 +519,61 @@ html:not(.js) .rv, html:not(.js) .h2r, html:not(.js) .hl-i { opacity: 1 !importa
   transition: transform .8s cubic-bezier(.16,1,.3,1) .2s; }
 .sp-deliv__item.in::before { transform: scaleY(1); }
 @media (prefers-reduced-motion: reduce) { .sp-deliv__item::before { transform: none !important; } }
+
+/* ---------- comparison table: a real first column, even widths ---------- */
+.sp-compare { table-layout: fixed; }
+.sp-compare th, .sp-compare td { padding: 14px 14px; }
+.sp-compare th:first-child, .sp-compare td:first-child { width: 28%; }
+.sp-compare th:not(:first-child), .sp-compare td:not(:first-child) { width: 24%; }
+.sp-compare th { font-size: 11.5px; letter-spacing: .06em; line-height: 1.35; }
+@media (max-width: 620px) {
+  .sp-compare th, .sp-compare td { padding: 11px 8px; font-size: 13px; }
+  .sp-compare th { font-size: 10px; letter-spacing: .03em; }
+  .sp-compare th:first-child, .sp-compare td:first-child { width: 26%; }
+  .sp-compare th:not(:first-child), .sp-compare td:not(:first-child) { width: 24.6%; }
+}
+
+/* ---------- pass 5: motion you can see ---------- */
+/* a chapter strip that moves on its own */
+.sp-marq { position: relative; overflow: hidden; margin: 0; padding: 13px 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--sand);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.sp-marq__track { display: flex; width: max-content; animation: marq 34s linear infinite; }
+.sp-marq__track span { display: inline-flex; align-items: center; gap: 16px; padding: 0 20px;
+  font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700;
+  color: var(--ink-3); white-space: nowrap; }
+.sp-marq__track span::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--red); }
+@keyframes marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* every section heading draws its own rule */
+.sp-h2 { background-image: linear-gradient(var(--red), var(--red)); background-repeat: no-repeat;
+  background-size: 0 2px; background-position: 0 calc(100% + 12px); padding-bottom: 16px;
+  transition: background-size .9s cubic-bezier(.16,1,.3,1) .12s; }
+.sp-h2.in { background-size: 76px 2px; }
+.sp-sec--ink .sp-h2 { background-image: linear-gradient(#ff8397, #ff8397); }
+
+/* reduced motion: no movement, but the page still arrives instead of sitting dead */
+@media (prefers-reduced-motion: reduce) {
+  .rv, .h2r, .h1r, .hl-i { transform: none !important; transition: opacity .35s linear !important; }
+  .in { transform: none !important; }
+  .sp-marq__track { animation-duration: 140s; }
+  .sp-art__img img { animation: none; }
+}
+
+/* ---------- the rebuild page gets its own skeleton ---------- */
+.sp--rebuild .sp-hero { background: var(--ink); color: #f4efe3; }
+.sp--rebuild .sp-hero .sp-h1 { color: #fff; }
+.sp--rebuild .sp-hero .sp-lead { color: #cfc8b8; }
+.sp--rebuild .sp-hero__meta { color: #b9b1a0; }
+.sp--rebuild .sp-hero__meta b { color: #fff; }
+.sp--rebuild .sp-hero .sp-rail__l { color: #b9b1a0; }
+.sp--rebuild .sp-hero .sp-deliv__t { color: #fff; }
+.sp--rebuild .sp-hero .sp-deliv__d { color: #b9b1a0; }
+.sp--rebuild .sp-hero .sp-deliv__n { background: var(--ink); box-shadow: 0 0 0 7px var(--ink);
+  color: #ff8397; border-color: #ff8397; }
+.sp--rebuild .sp-sec__wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.sp--rebuild .sp-rail { position: static; display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.sp--rebuild .sp-rail::before { margin-bottom: 0; width: 26px; }
+.sp--rebuild .sp-sec { padding: clamp(46px, 5.2vw, 76px) 0; }
+.sp--rebuild .sp-h2 { max-width: 24ch; }
