@@ -140,3 +140,36 @@
   addEventListener('resize', onScroll);
   apply();
 })();
+
+/* scroll-linked motion: parallax on every photograph, drift on the kickers, a red progress line */
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var imgs = [].slice.call(document.querySelectorAll('.sp-fig img, .sp-art__img img'));
+  var rails = [].slice.call(document.querySelectorAll('.sp-rail__n, .sp-kicker'));
+  var bar = document.querySelector('.sp-prog i');
+  var tick = false;
+  function frame(){
+    var vh = innerHeight || 800, sy = pageYOffset || 0;
+    imgs.forEach(function(img){
+      var r = img.getBoundingClientRect();
+      if (r.bottom < -240 || r.top > vh + 240) return;
+      var p = (r.top + r.height / 2 - vh / 2) / vh;
+      img.style.setProperty('--py', (p * -40).toFixed(1) + 'px');
+    });
+    rails.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var p = 1 - Math.min(1, Math.max(0, r.top / vh));
+      el.style.transform = 'translate3d(' + (p * 14).toFixed(1) + 'px,0,0)';
+    });
+    if (bar){
+      var max = document.documentElement.scrollHeight - vh;
+      bar.style.width = (max > 0 ? (sy / max) * 100 : 0).toFixed(2) + '%';
+    }
+    tick = false;
+  }
+  function onScroll(){ if (!tick){ tick = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  frame();
+})();
