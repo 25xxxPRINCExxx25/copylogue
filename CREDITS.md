@@ -21,7 +21,14 @@ No other edits.
 ## The before / after panels
 
 `assets/pages/page-before.jpg` and `assets/pages/page-after.jpg` are screenshots of
-two example pages built for this site and rendered in a browser. Both pages use the
-same words and the same photograph (`video-call.jpg` above); only the order and the
-hierarchy change. They are not a client's page and none of the copy in them is a
-claim about Copylogue's results.
+two example pages built for this site and rendered in a browser at 760px wide. They
+are not a client's page, and none of the copy in them is a claim about Copylogue's
+results.
+
+- The before page is built to look like an old template: Arial, centred text, red on
+  yellow, a wall of small copy, a badly cropped photograph (`market.jpg` above).
+- The after page is built as a modern page: one headline, one photograph
+  (`video-call.jpg` above) in a tilted frame, glass cards, the price after the proof.
+
+Both pages sell the same invented coaching course at the same price. Only the design
+and the order change, which is the point the section makes.

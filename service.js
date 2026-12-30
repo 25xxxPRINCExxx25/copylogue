@@ -9,7 +9,7 @@
 
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(!reduce&&'IntersectionObserver' in window){
-    function settle(el){el.classList.add('in');setTimeout(function(){el.classList.remove('rv','h2r','h1r');el.style.transitionDelay=''},900);}
+    function settle(el){el.classList.add('in');setTimeout(function(){el.style.transitionDelay=''},900);}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){settle(e.target);io.unobserve(e.target)}})},{threshold:.12});
     document.querySelectorAll('[data-stagger]').forEach(function(g){[].slice.call(g.children).forEach(function(k,i){k.style.transitionDelay=(i*80)+'ms'})});
     document.querySelectorAll('.rv,.h2r,.h1r').forEach(function(el,i){
@@ -64,7 +64,7 @@
   // reveal safety net: nothing stays hidden if the observer never fires
   setTimeout(function(){
     document.querySelectorAll('.rv:not(.in), .h2r:not(.in), .h1r:not(.in), .hl-i:not(.in)').forEach(function(el){
-      el.classList.add('in'); el.classList.remove('rv','h2r','h1r'); el.style.transitionDelay='';
+      el.classList.add('in'); el.style.transitionDelay='';
     });
   }, 2500);
 
@@ -114,4 +114,28 @@
       tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(apply);
     });
   });
+})();
+
+/* parallax: the split photographs drift a little as the page moves */
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var items = [].slice.call(document.querySelectorAll('.sp-split__media'));
+  if (!items.length) return;
+  var raf = 0;
+  function apply(){
+    raf = 0;
+    var vh = innerHeight;
+    items.forEach(function(el){
+      var b = el.getBoundingClientRect();
+      if (b.bottom < -200 || b.top > vh + 200) return;
+      var d = (b.top + b.height / 2 - vh / 2) / vh;
+      var y = Math.max(-20, Math.min(20, d * -26));
+      el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+    });
+  }
+  function onScroll(){ if (!raf) raf = requestAnimationFrame(apply); }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  apply();
 })();

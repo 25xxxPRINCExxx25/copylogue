@@ -291,7 +291,7 @@ html:not(.js) .rv, html:not(.js) .h2r, html:not(.js) .h1r, html:not(.js) .hl-i {
 .sp-compare tbody tr:hover { background: rgba(22, 26, 38, .03); }
 
 /* ---------- responsive ---------- */
-@media (max-width: 960px) {
+@media (max-width: 860px) {
   .sp-sec__wrap, .sp-hero__grid { grid-template-columns: 1fr; gap: 18px; }
   .sp-rail { position: static; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .sp-rail::before { margin-bottom: 0; width: 24px; }
@@ -339,4 +339,79 @@ html:not(.js) .rv, html:not(.js) .h2r, html:not(.js) .h1r, html:not(.js) .hl-i {
 html:not(.js) .rv, html:not(.js) .h2r, html:not(.js) .hl-i { opacity: 1 !important; transform: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .rv, .h2r, .hl-i { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* ---------- pass 3: cards that are not empty boxes ---------- */
+/* a warm glow behind the hero, so the top of the page has light in it */
+.sp-hero { position: relative; }
+.sp-hero::before { content: ""; position: absolute; left: 50%; top: -180px; width: min(1180px, 130%);
+  height: 560px; transform: translateX(-50%); pointer-events: none;
+  background: radial-gradient(closest-side, rgba(210, 4, 45, .10), rgba(210, 4, 45, 0) 72%); }
+.sp-hero > * { position: relative; }
+
+/* the three deliverables: a red edge that draws itself in */
+.sp-deliv__item { position: relative; overflow: hidden; }
+.sp-deliv__item::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--red); transform: scaleY(0); transform-origin: top center;
+  transition: transform .7s cubic-bezier(.16,1,.3,1) .1s; }
+.sp-deliv__item.in::after { transform: scaleY(1); }
+
+/* artefacts: the image leads, it settles out of a slight zoom, an index sits on it */
+.sp-art { position: relative; overflow: hidden; }
+.sp-art__img { position: relative; overflow: hidden; border-radius: 12px; }
+.sp-art__img img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  transform: scale(1.07); transition: transform 1.2s cubic-bezier(.16,1,.3,1); }
+.sp-art.in .sp-art__img img { transform: scale(1); }
+.sp-art__img::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(22,26,38,.16), rgba(22,26,38,0) 42%); }
+.sp-art__n { position: absolute; left: 10px; top: 10px; z-index: 2;
+  font-family: var(--serif); font-style: italic; font-size: 13px; line-height: 1;
+  color: #fff; background: var(--red); padding: 5px 9px; border-radius: 999px;
+  box-shadow: 0 8px 18px -10px rgba(210,4,45,.9); }
+.sp-art__label { margin-top: 2px; }
+
+/* ranked findings: rows on a hairline instead of a stack of empty cards */
+.sp-fixes { gap: 0; border-top: 1px solid var(--line); }
+.sp-fix { position: relative; background: transparent; border: 0; border-bottom: 1px solid var(--line);
+  border-radius: 0; padding: 24px 0 24px 22px; grid-template-columns: 56px minmax(0, 1fr) auto; }
+.sp-fix::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+  background: var(--red); transform: scaleY(0); transform-origin: top center;
+  transition: transform .6s cubic-bezier(.16,1,.3,1) .15s; }
+.sp-fix.in::before { transform: scaleY(1); }
+.sp-fix__n { background: transparent; color: var(--red); width: auto; height: auto; border-radius: 0;
+  font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 21px; line-height: 1;
+  display: block; }
+.sp-fix:hover { background: rgba(22, 26, 38, .022); box-shadow: none; transform: none; }
+.sp-fix__eff { transition: transform .45s cubic-bezier(.16,1,.3,1), color .3s ease; }
+.sp-fix:hover .sp-fix__eff { transform: translateX(-4px); }
+
+/* checks: the row answers back on hover */
+.sp-check { transition: background .3s ease; }
+.sp-check:hover { background: rgba(22, 26, 38, .022); }
+
+/* timeline: the dot lands, the rule fills */
+.sp-time__step { border-top-color: rgba(22, 26, 38, .10); }
+.sp-time__step::before { transform: scale(0); transition: transform .45s cubic-bezier(.34,1.56,.64,1) .12s; }
+.sp-time__step.in::before { transform: scale(1); }
+
+/* buttons: a light streak crosses on hover */
+.sp-btn { position: relative; overflow: hidden; }
+.sp-btn::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: -70%; width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.42), transparent);
+  transform: skewX(-18deg); transition: left .65s cubic-bezier(.4,0,.2,1); pointer-events: none; }
+.sp-btn:hover::after { left: 130%; }
+.sp-btn--ghost::after { background: linear-gradient(100deg, transparent, rgba(22,26,38,.10), transparent); }
+
+/* photographs: a little life on hover */
+.sp-split .sp-fig img { transition: transform .9s cubic-bezier(.16,1,.3,1), filter .6s ease; }
+.sp-split__media:hover .sp-fig img { transform: scale(1.025); filter: saturate(1.04); }
+.sp-split__media { transition: transform .25s linear; }
+
+/* the two example pages sit up a touch */
+.sp-ba__shot img { transition: transform .8s cubic-bezier(.16,1,.3,1); }
+.sp-ba__col:hover .sp-ba__shot img { transform: scale(1.012); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-art__img img, .sp-deliv__item::after, .sp-fix::before, .sp-time__step::before { transform: none !important; transition: none !important; }
+  .sp-split__media { transform: none !important; }
 }
