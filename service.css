@@ -415,3 +415,16 @@ html:not(.js) .rv, html:not(.js) .h2r, html:not(.js) .hl-i { opacity: 1 !importa
   .sp-art__img img, .sp-deliv__item::after, .sp-fix::before, .sp-time__step::before { transform: none !important; transition: none !important; }
   .sp-split__media { transform: none !important; }
 }
+
+/* effort, as a pill, the way the audit sites mark severity */
+.sp-fix__eff--low, .sp-fix__eff--medium, .sp-fix__eff--high {
+  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  padding: 6px 11px; border-radius: 999px; border: 1px solid transparent;
+  font-size: 10.5px; letter-spacing: .1em; font-weight: 700; text-transform: uppercase;
+}
+.sp-fix__eff--low::before, .sp-fix__eff--medium::before, .sp-fix__eff--high::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none;
+}
+.sp-fix__eff--low { color: #1c7a4a; background: rgba(28, 122, 74, .10); border-color: rgba(28, 122, 74, .26); }
+.sp-fix__eff--medium { color: #8a5a00; background: rgba(196, 132, 0, .13); border-color: rgba(196, 132, 0, .3); }
+.sp-fix__eff--high { color: var(--red); background: rgba(210, 4, 45, .09); border-color: rgba(210, 4, 45, .26); }
